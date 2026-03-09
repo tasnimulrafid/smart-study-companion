@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Smart Study Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <style>
+    body { padding-top: 0; }
+  </style>
+</head>
+<body class="auth-page">
+
+  <!-- ══ LEFT VISUAL PANEL ════════════════════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-visual-icon">📚</div>
+      <h2>Smart Study<br>Companion</h2>
+      <p>Track your focus, manage tasks, and visualize your progress every single day.</p>
+
+      <div class="auth-visual-features">
+        <div class="auth-visual-feature">
+          <div class="check">✓</div>
+          Focus & Pomodoro Timers
+        </div>
+        <div class="auth-visual-feature">
+          <div class="check">✓</div>
+          Subject-wise Focus Tracking
+        </div>
+        <div class="auth-visual-feature">
+          <div class="check">✓</div>
+          Weekly & Monthly Analytics
+        </div>
+        <div class="auth-visual-feature">
+          <div class="check">✓</div>
+          Smart Task Management
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RIGHT FORM PANEL ══════════════════════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+
+      <!-- Tab Toggle -->
+      <div class="auth-toggle" style="margin-bottom:28px">
+        <button id="login-tab" class="active">Login</button>
+        <button id="signup-tab">Sign Up</button>
+      </div>
+
+      <!-- ── LOGIN FORM ─────────────────────────────────────────────────── -->
+      <div id="login-form" style="display:flex;flex-direction:column;gap:0">
+        <div style="margin-bottom:28px">
+          <h1>Welcome back 👋</h1>
+          <p class="auth-sub">Sign in to continue your study journey.</p>
+        </div>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" type="email" id="login-email"
+                   placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-input" type="password" id="login-password"
+                   placeholder="Your password" autocomplete="current-password" />
+          </div>
+
+          <button class="btn btn-primary" id="login-btn" style="width:100%;margin-top:8px;padding:14px">
+            Login →
+          </button>
+        </div>
+
+        <p class="auth-footer">
+          Don't have an account? <a href="#" id="goto-signup">Sign up free</a>
+        </p>
+
+        <!-- Demo shortcut -->
+        <div class="divider" style="margin:20px 0">or</div>
+        <button class="btn btn-outline" id="demo-btn" style="width:100%">
+          🎯 Try Demo Account
+        </button>
+      </div>
+
+      <!-- ── SIGNUP FORM ────────────────────────────────────────────────── -->
+      <div id="signup-form" style="display:none;flex-direction:column;gap:0">
+        <div style="margin-bottom:28px">
+          <h1>Create account 🎓</h1>
+          <p class="auth-sub">Start tracking your study sessions today.</p>
+        </div>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full Name</label>
+            <input class="form-input" type="text" id="signup-name"
+                   placeholder="Your full name" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email</label>
+            <input class="form-input" type="email" id="signup-email"
+                   placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <input class="form-input" type="password" id="signup-password"
+                   placeholder="Min. 6 characters" autocomplete="new-password" />
+          </div>
+
+          <button class="btn btn-primary" id="signup-btn" style="width:100%;margin-top:8px;padding:14px">
+            Create Account →
+          </button>
+        </div>
+
+        <p class="auth-footer">
+          Already have an account? <a href="#" id="goto-login">Login here</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Cross-link toggle helpers
+    document.getElementById('goto-signup')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('signup-tab')?.click();
+    });
+    document.getElementById('goto-login')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('login-tab')?.click();
+    });
+
+    // Demo account quick login
+    document.getElementById('demo-btn')?.addEventListener('click', () => {
+      const { saveData, loadData } = window.SSC;
+      const users = loadData('ssc_users', []);
+      const demoEmail = 'demo@studycompanion.app';
+
+      if (!users.find(u => u.email === demoEmail)) {
+        users.push({ name: 'Demo Student', email: demoEmail, password: 'demo123', createdAt: new Date().toISOString() });
+        saveData('ssc_users', users);
+
+        // Seed some sample data for the demo
+        const today = new Date().toISOString().slice(0,10);
+        const sessions = [];
+        const days = ['Math', 'Physics', 'CS', 'English', 'Math', 'Chemistry', 'Physics'];
+        const topics = ['Calculus','Mechanics','Algorithms','Essay Writing','Linear Algebra','Organic','Waves'];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(); d.setDate(d.getDate() - i);
+          const ds = d.toISOString().slice(0,10);
+          sessions.push({ id: Date.now() + i, subject: days[i], topic: topics[i],
+            minutes: 30 + Math.floor(Math.random() * 90), date: ds, createdAt: ds });
+        }
+        saveData('ssc_focus_sessions', sessions);
+      }
+
+      saveData('ssc_current_user', { name: 'Demo Student', email: demoEmail });
+      window.SSC.showToast('Demo account ready! Welcome 🎉', 'success');
+      setTimeout(() => { location.href = 'timer.html'; }, 800);
+    });
+  </script>
+</body>
+</html>

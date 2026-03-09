@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress — Smart Study Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ═══════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        Smart Study
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timer.html">⏱ Timer</a></li>
+        <li><a href="focus-tracker.html">🎯 Focus</a></li>
+        <li><a href="progress.html" class="active">📈 Progress</a></li>
+        <li><a href="todo.html">✅ Tasks</a></li>
+        <li><a href="developers.html">👥 Team</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-user">
+          <div class="nav-avatar">S</div>
+          <span class="nav-user-name">Student</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="SSC.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════ -->
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Page Header + Toggle -->
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <div>
+          <h1>Study Progress 📈</h1>
+          <p>Understand your productivity patterns over time.</p>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="toggle-weekly">Weekly</button>
+          <button class="toggle-btn" id="toggle-monthly">Monthly</button>
+        </div>
+      </div>
+
+      <!-- ── STATS ROW ─────────────────────────────────────────────────── -->
+      <div class="progress-stats">
+        <div class="stat-card">
+          <div class="stat-icon blue">🕐</div>
+          <div>
+            <div class="stat-label">Total Hours</div>
+            <div class="stat-value" id="prog-total-hours">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📅</div>
+          <div>
+            <div class="stat-label">Active Days</div>
+            <div class="stat-value" id="prog-active-days">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">⚡</div>
+          <div>
+            <div class="stat-label">Daily Average</div>
+            <div class="stat-value" id="prog-avg-daily">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#F3EEFF">🔥</div>
+          <div>
+            <div class="stat-label">Current Streak</div>
+            <div class="stat-value" id="prog-streak">0d</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHARTS ────────────────────────────────────────────────────── -->
+      <div style="display:flex;flex-direction:column;gap:28px">
+
+        <!-- Line Chart: Trend -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="section-title" style="margin-bottom:2px">Productivity Trend</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted)">Daily study hours over time</p>
+            </div>
+            <span class="badge badge-blue" id="chart-period-label">Last 7 days</span>
+          </div>
+          <canvas id="line-chart" height="120"></canvas>
+        </div>
+
+        <!-- Bar Chart: Daily breakdown -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="section-title" style="margin-bottom:2px">Daily Breakdown</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted)">
+                Combines focus sessions + completed task time
+              </p>
+            </div>
+            <span>📊</span>
+          </div>
+          <canvas id="bar-chart-prog" height="120"></canvas>
+        </div>
+
+      </div>
+
+      <!-- ── INFO BOX ──────────────────────────────────────────────────── -->
+      <div class="card" style="margin-top:28px;background:linear-gradient(135deg,rgba(52,201,141,0.05),rgba(91,123,240,0.05));border-color:rgba(52,201,141,0.2)">
+        <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:10px">📌 How Progress is Calculated</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7">
+          Your progress charts combine data from two sources:
+          <strong>Focus Tracker sessions</strong> (manually logged study time) and
+          <strong>completed tasks</strong> with actual time entered.
+          Add more sessions on the <a href="focus-tracker.html" style="color:var(--primary);font-weight:600">Focus Tracker</a> page
+          or complete tasks on the <a href="todo.html" style="color:var(--primary);font-weight:600">Tasks</a> page to see your charts grow.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    // Update chart period label on toggle
+    document.getElementById('toggle-weekly')?.addEventListener('click', () => {
+      document.getElementById('chart-period-label').textContent = 'Last 7 days';
+    });
+    document.getElementById('toggle-monthly')?.addEventListener('click', () => {
+      document.getElementById('chart-period-label').textContent = 'Last 30 days';
+    });
+  </script>
+</body>
+</html>

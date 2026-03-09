@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timers — Smart Study Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>" />
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ═══════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        Smart Study
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timer.html" class="active">⏱ Timer</a></li>
+        <li><a href="focus-tracker.html">🎯 Focus</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="todo.html">✅ Tasks</a></li>
+        <li><a href="developers.html">👥 Team</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-user">
+          <div class="nav-avatar">S</div>
+          <span class="nav-user-name">Student</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="SSC.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════ -->
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Study Timers ⏱</h1>
+        <p>Choose a timer mode that fits your study session. All timers run independently.</p>
+      </div>
+
+      <!-- Timers Grid -->
+      <div class="timers-grid">
+
+        <!-- ── 1. STOPWATCH ─────────────────────────────────────────────── -->
+        <div class="timer-card">
+          <div class="timer-card-header">
+            <div class="timer-badge stopwatch">Stopwatch</div>
+            <h2>Free Timer</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px">Track open-ended sessions</p>
+          </div>
+
+          <!-- Display -->
+          <div id="sw-display" class="stopwatch-display">00:00</div>
+
+          <!-- Controls -->
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="sw-start">▶ Start</button>
+            <button class="btn btn-outline" id="sw-pause" style="display:none">⏸ Pause</button>
+            <button class="btn btn-ghost"   id="sw-reset">↺ Reset</button>
+          </div>
+
+          <!-- Tip -->
+          <p style="font-size:0.78rem;color:var(--text-light);margin-top:24px;text-align:center">
+            💡 Use this for free-form study or reading sessions.
+          </p>
+        </div>
+
+        <!-- ── 2. POMODORO ──────────────────────────────────────────────── -->
+        <div class="timer-card">
+          <div class="timer-card-header">
+            <div class="timer-badge pomodoro">Pomodoro</div>
+            <h2>Focus & Break</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px">Structured focus blocks</p>
+          </div>
+
+          <!-- Mode label -->
+          <div id="pomo-mode" class="pomodoro-mode focus">🎯 Focus Time</div>
+
+          <!-- Round dots -->
+          <div id="pomo-dots" class="pomodoro-dots"></div>
+
+          <!-- Ring display -->
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 180 180">
+              <circle class="ring-track" cx="90" cy="90" r="80"/>
+              <circle class="ring-fill accent" id="pomo-ring" cx="90" cy="90" r="80"/>
+            </svg>
+            <div class="timer-display">
+              <div id="pomo-display" class="timer-time">25:00</div>
+              <div id="pomo-label" class="timer-label-small">Focus</div>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="pomodoro-settings">
+            <div class="pomo-setting-group">
+              <label for="pomo-focus-dur">Focus (min)</label>
+              <input type="number" id="pomo-focus-dur" value="25" min="1" max="120" />
+            </div>
+            <div class="pomo-setting-group">
+              <label for="pomo-break-dur">Break (min)</label>
+              <input type="number" id="pomo-break-dur" value="5" min="1" max="60" />
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="pomo-start">▶ Start</button>
+            <button class="btn btn-outline" id="pomo-pause" style="display:none">⏸ Pause</button>
+            <button class="btn btn-ghost"   id="pomo-reset">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- ── 3. COUNTDOWN ─────────────────────────────────────────────── -->
+        <div class="timer-card">
+          <div class="timer-card-header">
+            <div class="timer-badge countdown">Countdown</div>
+            <h2>Custom Timer</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px">Set your own duration</p>
+          </div>
+
+          <!-- Ring display -->
+          <div class="timer-ring-wrap" style="margin-bottom:20px">
+            <svg viewBox="0 0 180 180">
+              <circle class="ring-track" cx="90" cy="90" r="80"/>
+              <circle class="ring-fill green" id="cd-ring" cx="90" cy="90" r="80"/>
+            </svg>
+            <div class="timer-display">
+              <div id="cd-display" class="timer-time">00:00</div>
+              <div id="cd-label" class="timer-label-small">Ready</div>
+            </div>
+          </div>
+
+          <!-- Input Row -->
+          <div class="countdown-inputs">
+            <div class="time-input-box">
+              <label for="cd-hours">HH</label>
+              <input type="number" id="cd-hours" value="0" min="0" max="23" />
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-input-box">
+              <label for="cd-mins">MM</label>
+              <input type="number" id="cd-mins" value="25" min="0" max="59" />
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-input-box">
+              <label for="cd-secs">SS</label>
+              <input type="number" id="cd-secs" value="0" min="0" max="59" />
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="cd-start">▶ Start</button>
+            <button class="btn btn-outline" id="cd-pause" style="display:none">⏸ Pause</button>
+            <button class="btn btn-ghost"   id="cd-reset">↺ Reset</button>
+          </div>
+
+          <p style="font-size:0.78rem;color:var(--text-light);margin-top:24px;text-align:center">
+            🔔 Plays a sound when the countdown ends.
+          </p>
+        </div>
+
+      </div><!-- /timers-grid -->
+
+      <!-- Tips Card -->
+      <div class="card" style="margin-top:36px;background:linear-gradient(135deg,rgba(91,123,240,0.06),rgba(165,180,252,0.08))">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px">⚡ Timer Tips</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+          <div>
+            <p style="font-size:0.85rem;font-weight:600;margin-bottom:4px">🍅 Pomodoro Technique</p>
+            <p style="font-size:0.82rem;color:var(--text-muted)">Work for 25 minutes, rest for 5. Repeat 4 times, then take a longer 15-30 min break.</p>
+          </div>
+          <div>
+            <p style="font-size:0.85rem;font-weight:600;margin-bottom:4px">⏱ Stopwatch Method</p>
+            <p style="font-size:0.82rem;color:var(--text-muted)">Use the free timer for open-ended deep reading or problem sets where you don't want interruptions.</p>
+          </div>
+          <div>
+            <p style="font-size:0.85rem;font-weight:600;margin-bottom:4px">📅 Time Blocking</p>
+            <p style="font-size:0.82rem;color:var(--text-muted)">Set a countdown for a fixed slot — great for exam revision sessions with a hard deadline.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/timer.js"></script>
+</body>
+</html>

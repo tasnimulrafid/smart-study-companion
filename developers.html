@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developers — Smart Study Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>" />
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ═══════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        Smart Study
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timer.html">⏱ Timer</a></li>
+        <li><a href="focus-tracker.html">🎯 Focus</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="todo.html">✅ Tasks</a></li>
+        <li><a href="developers.html" class="active">👥 Team</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════ -->
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header text-center" style="max-width:600px;margin:0 auto 56px">
+        <div style="font-size:3rem;margin-bottom:16px">👥</div>
+        <h1>Meet the Team</h1>
+        <p>Smart Study Companion was built as a university software development course project by three dedicated students.</p>
+      </div>
+
+      <!-- Developer Cards -->
+      <div class="dev-cards">
+
+        <!-- Developer 1: Siam -->
+        <div class="dev-card">
+          <div class="dev-avatar">
+            <img src="assets/siam.jpeg" alt="" class="dev-photo">
+          </div>
+          <h2 class="dev-name">Md. Mobasseruzzaman Siam</h2>
+          <p class="dev-role">Lead Developer & UI Designer</p>
+          <p class="dev-bio">
+            Passionate about building clean, user-centred interfaces. Designed the overall
+            visual system, color palette, and component library for the application.
+            Specializes in frontend architecture and design systems.
+          </p>
+
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">UI Design</span>
+          </div>
+
+          <div style="margin-top:24px">
+            <a href="https://github.com/" target="_blank" class="dev-github">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer 2: Rafid -->
+        <div class="dev-card">
+          <div class="dev-avatar">
+            <img src="assets/rafid.jpeg" alt="" class="dev-photo">
+          </div>
+          <h2 class="dev-name">Md. Tasnimul Hasan Rafid</h2>
+          <p class="dev-role">Full-Stack Logic & Data Layer</p>
+          <p class="dev-bio">
+            Focused on application logic, data management, and JavaScript architecture.
+            Built the localStorage persistence layer, timer mechanics, and the
+            focus tracking system that powers the analytics features.
+          </p>
+
+          <div class="tech-tags">
+            <span class="tech-tag">JavaScript ES6</span>
+            <span class="tech-tag">localStorage</span>
+            <span class="tech-tag">Chart.js</span>
+            <span class="tech-tag">Data Structures</span>
+          </div>
+
+          <div style="margin-top:24px">
+            <a href="https://github.com/" target="_blank" class="dev-github">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer 3: Hasan -->
+        <div class="dev-card">
+          <div class="dev-avatar">
+            <img src="assets/hasan.jpeg" alt="" class="dev-photo">
+          </div>
+          <h2 class="dev-name">Hasan Nasrullah</h2>
+          <p class="dev-role">Features & Quality Assurance</p>
+          <p class="dev-bio">
+            Responsible for feature development, testing, and content. Built the Task
+            Management system, Progress page, and ensured cross-browser compatibility
+            and a smooth, responsive experience across all devices.
+          </p>
+
+          <div class="tech-tags">
+            <span class="tech-tag">CSS Grid</span>
+            <span class="tech-tag">Responsive Design</span>
+            <span class="tech-tag">UX</span>
+            <span class="tech-tag">Testing</span>
+          </div>
+
+          <div style="margin-top:24px">
+            <a href="https://github.com/" target="_blank" class="dev-github">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /dev-cards -->
+
+      <!-- ── Project Info Section ─────────────────────────────────────── -->
+      <div style="margin-top:64px">
+        <div class="index-section-header">
+          <span class="eyebrow">About the Project</span>
+          <h2>Built for a University Course</h2>
+          <p>Smart Study Companion is a frontend development project focused on clean architecture, modularity, and a great user experience.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+          <div class="card card-sm" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:10px">🏫</div>
+            <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:4px">Course</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted)">Frontend Development<br>Software Engineering</p>
+          </div>
+
+          <div class="card card-sm" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:10px">🛠</div>
+            <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:4px">Tech Stack</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted)">HTML5 · CSS3 · Vanilla JS<br>Chart.js · localStorage</p>
+          </div>
+
+          <div class="card card-sm" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:10px">📁</div>
+            <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:4px">Architecture</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted)">Modular JS files<br>7 pages · Single CSS system</p>
+          </div>
+
+          <div class="card card-sm" style="text-align:center">
+            <div style="font-size:2rem;margin-bottom:10px">📱</div>
+            <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:4px">Design</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted)">Responsive & mobile-friendly<br>Calming productivity UI</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════════════ -->
+  <footer class="footer" style="margin-top:40px">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center;text-align:center">
+        <span>© 2025 Smart Study Companion · Developed by Siam, Rafid & Hasan · University Software Development Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

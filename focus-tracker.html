@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Tracker — Smart Study Companion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ═══════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        Smart Study
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timer.html">⏱ Timer</a></li>
+        <li><a href="focus-tracker.html" class="active">🎯 Focus</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="todo.html">✅ Tasks</a></li>
+        <li><a href="developers.html">👥 Team</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-user">
+          <div class="nav-avatar">S</div>
+          <span class="nav-user-name">Student</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="SSC.logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════ -->
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Focus Tracker 🎯</h1>
+        <p>Log your study sessions by subject and topic to build a clear picture of your focus time.</p>
+      </div>
+
+      <!-- ── STATS ROW ─────────────────────────────────────────────────── -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:32px">
+        <div class="stat-card">
+          <div class="stat-icon blue">⏰</div>
+          <div>
+            <div class="stat-label">Total Hours</div>
+            <div class="stat-value" id="stat-total-hours">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📋</div>
+          <div>
+            <div class="stat-label">Sessions</div>
+            <div class="stat-value" id="stat-total-sessions">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">⚡</div>
+          <div>
+            <div class="stat-label">Avg Duration</div>
+            <div class="stat-value" id="stat-avg-duration">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#F3EEFF">🏆</div>
+          <div>
+            <div class="stat-label">Top Subject</div>
+            <div class="stat-value" id="stat-top-subject" style="font-size:1rem">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MAIN LAYOUT ───────────────────────────────────────────────── -->
+      <div class="focus-layout">
+
+        <!-- LEFT: Add Form + Session List -->
+        <div style="display:flex;flex-direction:column;gap:24px">
+
+          <!-- Add Session Card -->
+          <div class="card">
+            <h3 class="section-title">➕ Add Focus Session</h3>
+            <p class="section-sub">Record a study session you just completed.</p>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="form-group">
+                <label class="form-label" for="subject-input">Subject</label>
+                <input class="form-input" type="text" id="subject-input"
+                       placeholder="e.g. Mathematics, Physics…" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="topic-input">Topic</label>
+                <input class="form-input" type="text" id="topic-input"
+                       placeholder="e.g. Derivatives, Newton's Laws…" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="minutes-input">Duration (minutes)</label>
+                <input class="form-input" type="number" id="minutes-input"
+                       placeholder="e.g. 45" min="1" max="600" />
+              </div>
+
+              <button class="btn btn-primary" id="add-session-btn" style="width:100%">
+                ➕ Add Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Session History -->
+          <div class="card" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <h3 class="section-title" style="margin-bottom:0">Recent Sessions</h3>
+              <span class="badge badge-blue" id="session-count-badge">0</span>
+            </div>
+            <div id="session-list" class="session-list"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Charts -->
+        <div style="display:flex;flex-direction:column;gap:24px">
+
+          <!-- Bar Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="section-title" style="margin-bottom:2px">Subject Breakdown</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted)">Hours per subject</p>
+              </div>
+              <span>📊</span>
+            </div>
+            <canvas id="bar-chart" height="260"></canvas>
+          </div>
+
+          <!-- Pie Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="section-title" style="margin-bottom:2px">Time Distribution</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted)">Proportion of focus time</p>
+              </div>
+              <span>🥧</span>
+            </div>
+            <div id="pie-chart-wrap" style="max-width:340px;margin:0 auto">
+              <canvas id="pie-chart" height="260"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /focus-layout -->
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/focus.js"></script>
+  <script>
+    // Update session badge count whenever render fires
+    const _origRender = window.focusDeleteSession;
+    const observer = new MutationObserver(() => {
+      const list = document.getElementById('session-list');
+      const badge = document.getElementById('session-count-badge');
+      if (list && badge) {
+        const count = list.querySelectorAll('.session-item').length;
+        badge.textContent = count;
+      }
+    });
+    const listEl = document.getElementById('session-list');
+    if (listEl) observer.observe(listEl, { childList: true });
+  </script>
+</body>
+</html>
